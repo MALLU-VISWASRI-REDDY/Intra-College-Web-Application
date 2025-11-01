@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About - Intra College System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+  <div class="about-hero">
+    <h1>Our Vision: Connected Campus</h1>
+    <p>Empowering students, faculty, and alumni through seamless communication and collaboration.</p>
+  </div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="general.html">General Posts</a>
+    <a href="chat.html">Real-time Chat</a>
+    <a href="job-opening.html">Post Job</a>
+    <a href="jobs.html">View Jobs</a>
+  </nav>
+
+  <main>
+    <section class="about-section">
+      <div class="about-text">
+        <h2>About the Project</h2>
+        <p>The Intra College Web Communication System is a dynamic platform built to enhance the academic and social experience within your college. We provide a dedicated space for students, faculty, and alumni to connect, share knowledge, and discover opportunities.</p>
+        <p>Our goal is to foster a strong, interactive community where information flows freely and valuable connections are easily made. From real-time announcements to career-boosting job postings, we've got you covered.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/campus-connect-1.jpg" alt="Students and faculty collaborating on campus">
+      </div>
+    </section>
+
+    <section class="about-section reverse-order">
+      <div class="about-text">
+        <h2>Key Features</h2>
+        <div class="features">
+          <div class="feature card">
+            <h3>General Posts</h3>
+            <p>Share important announcements, campus news, and general updates with the entire college community instantly.</p>
+          </div>
+          <div class="feature card">
+            <h3>Job Board</h3>
+            <p>Discover exciting job and internship opportunities posted by peers, faculty, and alumni. Post your own openings too!</p>
+          </div>
+          <div class="feature card">
+            <h3>Real-time Chat</h3>
+            <p>Engage in instant messaging with fellow students and faculty, facilitating quick discussions and collaborative projects.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/campus-connect-2.jpg" alt="Students using a real-time chat feature">
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { auth } from "./firebaseConfig.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = "login.html";
+        }
+    });
+  </script>
+</body>
+</html>

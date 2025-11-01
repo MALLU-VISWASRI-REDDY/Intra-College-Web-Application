@@ -1,0 +1,107 @@
+[debug] [2025-09-16T09:26:27.932Z] ----------------------------------------------------------------------
+[debug] [2025-09-16T09:26:27.936Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\DELL E5490\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js serve
+[debug] [2025-09-16T09:26:27.936Z] CLI Version:   14.16.0
+[debug] [2025-09-16T09:26:27.936Z] Platform:      win32
+[debug] [2025-09-16T09:26:27.937Z] Node Version:  v22.13.1
+[debug] [2025-09-16T09:26:27.937Z] Time:          Tue Sep 16 2025 14:56:27 GMT+0530 (India Standard Time)
+[debug] [2025-09-16T09:26:27.937Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-16T09:26:27.940Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-09-16T09:26:28.449Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-09-16T09:26:28.450Z] > authorizing via signed-in user (vaishnavibobburi@gmail.com)
+[debug] [2025-09-16T09:26:28.451Z] [iam] checking project intracollegewebapplication for permissions ["firebase.projects.get"]
+[debug] [2025-09-16T09:26:28.453Z] Checked if tokens are valid: false, expires at: 1757901494896
+[debug] [2025-09-16T09:26:28.454Z] Checked if tokens are valid: false, expires at: 1757901494896
+[debug] [2025-09-16T09:26:28.455Z] > refreshing access token with scopes: []
+[debug] [2025-09-16T09:26:28.457Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-09-16T09:26:28.457Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-09-16T09:26:40.060Z] *** [apiv2] error from fetch(https://firebase-public.firebaseio.com/cli.json, {"headers":{},"method":"GET"}): FetchError: request to https://firebase-public.firebaseio.com/cli.json failed, reason: getaddrinfo ENOTFOUND firebase-public.firebaseio.com
+[warn] !  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection. 
+[debug] [2025-09-16T09:26:40.063Z] Failed to fetch MOTD FirebaseError: Failed to make request to https://firebase-public.firebaseio.com/cli.json
+[debug] [2025-09-16T09:26:40.520Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":{"_overheadLength":545,"_valueLength":212,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------f1f1da38479e40fb3419cfa3","_events":{},"_eventsCount":1}}): FetchError: request to https://www.googleapis.com/oauth2/v3/token failed, reason: getaddrinfo ENOTFOUND www.googleapis.com
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2025-09-16T09:26:40.522Z] [iam] error while checking permissions, command may fail: Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2025-09-16T09:26:40.525Z] Checked if tokens are valid: false, expires at: 1757901494896
+[debug] [2025-09-16T09:26:40.525Z] Checked if tokens are valid: false, expires at: 1757901494896
+[debug] [2025-09-16T09:26:40.525Z] > refreshing access token with scopes: []
+[debug] [2025-09-16T09:26:40.526Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-09-16T09:26:40.526Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-09-16T09:27:03.327Z] ----------------------------------------------------------------------
+[debug] [2025-09-16T09:27:03.331Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\DELL E5490\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js login --reauth
+[debug] [2025-09-16T09:27:03.332Z] CLI Version:   14.16.0
+[debug] [2025-09-16T09:27:03.332Z] Platform:      win32
+[debug] [2025-09-16T09:27:03.332Z] Node Version:  v22.13.1
+[debug] [2025-09-16T09:27:03.333Z] Time:          Tue Sep 16 2025 14:57:03 GMT+0530 (India Standard Time)
+[debug] [2025-09-16T09:27:03.333Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-16T09:27:03.336Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://accounts.google.com/o/oauth2/auth?client_id=563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com&scope=email%20openid%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloudplatformprojects.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Ffirebase%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&response_type=code&state=436748816&redirect_uri=http%3A%2F%2Flocalhost%3A9005&login_hint=vaishnavibobburi%40gmail.com
+[info] 
+[info] Waiting for authentication...
+[debug] [2025-09-16T09:27:14.009Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-09-16T09:27:14.010Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2025-09-16T09:29:28.799Z] ----------------------------------------------------------------------
+[debug] [2025-09-16T09:29:28.803Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\DELL E5490\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js serve
+[debug] [2025-09-16T09:29:28.803Z] CLI Version:   14.16.0
+[debug] [2025-09-16T09:29:28.804Z] Platform:      win32
+[debug] [2025-09-16T09:29:28.804Z] Node Version:  v22.13.1
+[debug] [2025-09-16T09:29:28.804Z] Time:          Tue Sep 16 2025 14:59:28 GMT+0530 (India Standard Time)
+[debug] [2025-09-16T09:29:28.804Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-16T09:29:29.144Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-09-16T09:29:29.145Z] > authorizing via signed-in user (vaishnavibobburi@gmail.com)
+[debug] [2025-09-16T09:29:29.146Z] [iam] checking project intracollegewebapplication for permissions ["firebase.projects.get"]
+[debug] [2025-09-16T09:29:29.149Z] Checked if tokens are valid: false, expires at: 1757901494896
+[debug] [2025-09-16T09:29:29.149Z] Checked if tokens are valid: false, expires at: 1757901494896
+[debug] [2025-09-16T09:29:29.150Z] > refreshing access token with scopes: []
+[debug] [2025-09-16T09:29:29.154Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-09-16T09:29:29.154Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-09-16T09:29:41.620Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-09-16T09:29:41.620Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-09-16T09:29:41.651Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication:testIamPermissions [none]
+[debug] [2025-09-16T09:29:41.652Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication:testIamPermissions x-goog-quota-user=projects/intracollegewebapplication
+[debug] [2025-09-16T09:29:41.652Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2025-09-16T09:30:04.403Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication:testIamPermissions 200
+[debug] [2025-09-16T09:30:04.404Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2025-09-16T09:30:04.408Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:04.409Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:04.410Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication [none]
+[debug] [2025-09-16T09:30:13.451Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication 200
+[debug] [2025-09-16T09:30:13.451Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/intracollegewebapplication {"projectNumber":"620385514524","projectId":"intracollegewebapplication","lifecycleState":"ACTIVE","name":"\"IntraCollegeWebApplication\"","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2025-07-29T16:31:31.270416Z"}
+[info] 
+[info] === Serving from 'C:\Users\DELL E5490\intra_college_chat_app (2)'...
+[info] 
+[debug] [2025-09-16T09:30:13.462Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:13.463Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:13.463Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/intracollegewebapplication/sites 
+[debug] [2025-09-16T09:30:40.311Z] *** [apiv2] error from fetch(https://firebasehosting.googleapis.com/v1beta1/projects/intracollegewebapplication/sites, {"headers":{},"method":"GET"}): FetchError: request to https://firebasehosting.googleapis.com/v1beta1/projects/intracollegewebapplication/sites failed, reason: socket hang up
+[debug] [2025-09-16T09:30:40.312Z] Failed to list hosting sites
+[debug] Failed to make request to https://firebasehosting.googleapis.com/v1beta1/projects/intracollegewebapplication/sites
+[debug] [2025-09-16T09:30:40.313Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:40.313Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:40.314Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication/webApps/-/config [none]
+[debug] [2025-09-16T09:30:52.373Z] *** [apiv2] error from fetch(https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication/webApps/-/config, {"headers":{},"method":"GET"}): FetchError: request to https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication/webApps/-/config failed, reason: getaddrinfo ENOTFOUND firebase.googleapis.com
+[debug] [2025-09-16T09:30:52.374Z] fetchWebSetup error: FirebaseError: Failed to make request to https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication/webApps/-/config
+[warn] !  hosting: Using web app configuration from cache. 
+[debug] [2025-09-16T09:30:52.406Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:52.406Z] Checked if tokens are valid: true, expires at: 1758018580621
+[debug] [2025-09-16T09:30:52.408Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication [none]
+[debug] [2025-09-16T09:31:22.425Z] *** [apiv2] error from fetch(https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication, {"headers":{},"method":"GET","signal":{}}): AbortError: The user aborted a request.
+[debug] [2025-09-16T09:31:22.426Z] Timeout reached making request to https://firebase.googleapis.com/v1beta1/projects/intracollegewebapplication (original: The user aborted a request.)
+[info] i  hosting[intracollegewebapplication]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] +  hosting[intracollegewebapplication]: Local server: http://localhost:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://localhost:5000\u001b[22m\u001b[24m"}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:31:36 +0000] "GET / HTTP/1.1" 200 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:31:36 +0000] \"GET / HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:31:36 +0000] "GET /firebaseConfig.js HTTP/1.1" 200 844 "http://localhost:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:31:36 +0000] \"GET /firebaseConfig.js HTTP/1.1\" 200 844 \"http://localhost:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:31:38 +0000] "GET /favicon.ico HTTP/1.1" 404 - "http://localhost:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:31:38 +0000] \"GET /favicon.ico HTTP/1.1\" 404 - \"http://localhost:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:31:59 +0000] "GET /login.html HTTP/1.1" 200 - "http://localhost:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:31:59 +0000] \"GET /login.html HTTP/1.1\" 200 - \"http://localhost:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:32:29 +0000] "GET /dashboard.html HTTP/1.1" 200 - "http://localhost:5000/login.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:32:29 +0000] \"GET /dashboard.html HTTP/1.1\" 200 - \"http://localhost:5000/login.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:32:39 +0000] "GET /chat.html HTTP/1.1" 200 - "http://localhost:5000/dashboard.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:32:39 +0000] \"GET /chat.html HTTP/1.1\" 200 - \"http://localhost:5000/dashboard.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:41:35 +0000] "GET /forgot-password.html HTTP/1.1" 200 - "http://localhost:5000/login.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:41:35 +0000] \"GET /forgot-password.html HTTP/1.1\" 200 - \"http://localhost:5000/login.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:42:01 +0000] "GET /general-posts.html HTTP/1.1" 200 - "http://localhost:5000/dashboard.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:42:01 +0000] \"GET /general-posts.html HTTP/1.1\" 200 - \"http://localhost:5000/dashboard.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}
+[info] i  hosting: ::1 - - [16/Sep/2025:09:42:06 +0000] "GET /jobs.html HTTP/1.1" 200 - "http://localhost:5000/dashboard.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"::1 - - [16/Sep/2025:09:42:06 +0000] \"GET /jobs.html HTTP/1.1\" 200 - \"http://localhost:5000/dashboard.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\""}}

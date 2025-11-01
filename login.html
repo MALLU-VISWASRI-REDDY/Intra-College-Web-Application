@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Intra-College System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    nav a { margin: 0 10px; color: white; text-decoration: none; }
+    nav { position: absolute; top: 10px; left: 20px; }
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-box h2 { text-align: center; margin-bottom: 20px; color: #2a5298; }
+    .login-box input {
+      width: 100%; padding: 12px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .password-wrapper input[type="password"],
+    .password-wrapper input[type="text"] {
+      padding-right: 40px;
+    }
+    .password-wrapper .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #2a5298;
+      font-size: 20px;
+      user-select: none;
+    }
+    .login-box button {
+      width: 100%; padding: 12px; background-color: #2a5298;
+      color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+      margin-top: 10px;
+    }
+    .login-box button:hover { background-color: #1e3c72; }
+    .login-box p { text-align: center; margin-top: 15px; }
+    .login-box a { color: #2a5298; text-decoration: none; }
+    .login-box a:hover { text-decoration: underline; }
+    #errorMsg {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+    .forgot-link {
+      display: block;
+      text-align: right;
+      margin-top: 5px;
+      color: #2a5298;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    
+    
+    <a href="register.html">Register</a>
+  </nav>
+
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <div class="password-wrapper">
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <span id="togglePassword" class="toggle-password">👁️</span>
+      </div>
+      <a href="forgot-password.html" class="forgot-link">Forgot password?</a>      <button type="submit" id="loginBtn">Login</button>
+      <div id="errorMsg"></div>
+    </form>
+    <p>Don't have an account? <a href="register.html">Register here</a></p>
+  </div>
+
+  <script type="module">
+    import { auth } from "./firebaseConfig.js";
+    import { signInWithEmailAndPassword } 
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const form = document.getElementById("loginForm");
+    const errorMsg = document.getElementById("errorMsg");
+    const loginBtn = document.getElementById("loginBtn");
+    const passwordInput = document.getElementById("loginPassword");
+    const togglePassword = document.getElementById("togglePassword");
+
+    // Password show/hide toggle
+    togglePassword.addEventListener("click", () => {
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.innerHTML = "&#128068;"; // closed eye
+      } else {
+        passwordInput.type = "password";
+        togglePassword.innerHTML = "&#128065;"; // open eye
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorMsg.textContent = "";
+      loginBtn.disabled = true;
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = passwordInput.value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "dashboard.html"; // Redirect after login
+      } catch (error) {
+        // Show friendly error for invalid credentials
+        if (
+          error.code === "auth/user-not-found" ||
+          error.code === "auth/wrong-password"
+        ) {
+          errorMsg.textContent = "Invalid email or password.";
+        } else if (error.code === "auth/invalid-email") {
+          errorMsg.textContent = "Please enter a valid email address.";
+        } else {
+          errorMsg.textContent = "Login failed: " + error.message;
+        }
+        loginBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

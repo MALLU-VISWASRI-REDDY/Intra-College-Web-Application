@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="firebaseConfig.js"></script>
+<nav>
+  <a href="homepage.html">Home</a>
+  <a href="general.html">General</a>
+  <a href="general-posts.html">General Posts</a>
+  <a href="job-opening.html">Post Job</a>
+  <a href="jobs.html">View Jobs</a>
+  <a href="login.html">Login</a>
+</nav>
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome - Intra-College System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    main {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      margin: auto;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      color: #2a5298;
+    }
+
+    .logout-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #2a5298;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background-color: #1e3c72;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to Intra-College System</h1>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 id="welcome-text">Loading...</h2>
+      <p id="user-role"></p>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </main>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.3.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.3.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.3.0/firebase-firestore.js"></script>
+
+  <!-- Firebase config and script -->
+  <script src="firebase/firebaseConfig.js"></script>
+
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        const uid = user.uid;
+        db.collection("users").doc(uid).get()
+          .then(doc => {
+            if (doc.exists) {
+              const data = doc.data();
+              document.getElementById("welcome-text").innerText = `Hello, ${data.name}!`;
+              document.getElementById("user-role").innerText = `Role: ${data.role}`;
+            } else {
+              document.getElementById("welcome-text").innerText = "User data not found!";
+            }
+          })
+          .catch(error => {
+            document.getElementById("welcome-text").innerText = "Error loading user.";
+            console.error("Error:", error);
+          });
+      } else {
+        // If not logged in, redirect to login
+        window.location.href = "login.html";
+      }
+    });
+
+    function logout() {
+      auth.signOut().then(() => {
+        window.location.href = "login.html";
+      });
+    }
+  </script>
+</body>
+</html>

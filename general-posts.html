@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>General Post - Intra-College System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2a5298;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    
+    .nav-menu a {
+      color: #2a5298;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    
+    .nav-menu a:hover {
+      color: #1e3c72;
+      background: #f0f5ff;
+    }
+    
+    .nav-menu a.active {
+      background: #2a5298;
+      color: white;
+    }
+    
+    /* Login Form */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    
+    .login-form {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .login-form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2a5298;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #555;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2a5298;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .login-btn:hover {
+      background: #1e3c72;
+    }
+    
+    /* Main Content */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    
+    @media (max-width: 900px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Post Box */
+    .post-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      margin-bottom: 30px;
+    }
+    
+    .post-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2a5298;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .post-box textarea {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      resize: vertical;
+      min-height: 150px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    
+    .post-box textarea:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.2);
+    }
+    
+    .post-box button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(to right, #2a5298, #1e3c72);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .post-box button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .status-msg {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    
+    .success {
+      background: #e6f7ee;
+      color: #2ecc71;
+    }
+    
+    .error {
+      background: #fee;
+      color: #e74c3c;
+    }
+    
+    /* Recent Posts */
+    .recent-posts {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      min-height: 300px;
+    }
+    
+    .recent-posts h3 {
+      color: #2a5298;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f5ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .post-item {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      gap: 15px;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .post-item:last-child {
+      border-bottom: none;
+    }
+    
+    .post-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #2a5298;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .post-content {
+      flex: 1;
+    }
+    
+    .post-author {
+      font-weight: 600;
+      color: #2a5298;
+      margin-bottom: 5px;
+    }
+    
+    .post-text {
+      color: #555;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    
+    .post-time {
+      font-size: 0.85rem;
+      color: #888;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #777;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+    
+    .empty-state p {
+      margin-bottom: 15px;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      height: fit-content;
+    }
+    
+    .sidebar h3 {
+      color: #2a5298;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f5ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #2a5298;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    
+    .user-details {
+      flex: 1;
+    }
+    
+    .user-name {
+      font-weight: 600;
+      color: #2a5298;
+    }
+    
+    .user-email {
+      font-size: 0.9rem;
+      color: #777;
+    }
+    
+    .logout-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+    
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+    
+    .guidelines {
+      margin-top: 20px;
+    }
+    
+    .guidelines ul {
+      padding-left: 20px;
+      color: #555;
+    }
+    
+    .guidelines li {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 50px;
+      color: white;
+      font-size: 0.9rem;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        CampusConnect
+      </div>
+      <ul class="nav-menu">
+        <!-- <li><a href="homepage.html">Home</a></li> --> <!-- Removed -->
+        <li><a href="general-posts.html" class="active">General Posts</a></li>
+    
+        <li><a href="jobs.html">View Jobs</a></li>
+        <li><a href="login.html" id="loginNavItem">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Login Overlay (shown by default) -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-form">
+      <h2><i class="fas fa-user-circle"></i> Login to Post</h2>
+      <div class="form-group">
+        <label for="loginName">Full Name</label>
+        <input type="text" id="loginName" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+      </div>
+      <button class="login-btn" id="loginBtn">Login</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="main-content">
+      <div>
+        <!-- Post Box -->
+        <div class="post-box">
+          <h2><i class="fas fa-edit"></i> Create a General Post</h2>
+          <form id="postForm">
+            <textarea id="postContent" placeholder="Share your thoughts, announcements, or questions with the college community..." disabled></textarea>
+            <button type="submit" disabled><i class="fas fa-paper-plane"></i> Submit Post</button>
+          </form>
+          <p class="status-msg" id="status"></p>
+        </div>
+        
+        <!-- Recent Posts -->
+        <div class="recent-posts">
+          <h3><i class="fas fa-history"></i> Recent Posts</h3>
+          <div id="postsContainer">
+            <div class="empty-state">
+              <i class="fas fa-comment-slash"></i>
+              <p>No posts yet</p>
+              <p>Be the first to share something with the community!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="user-info" id="userInfo" style="display: none;">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-email" id="userEmail">user@example.edu</div>
+          </div>
+          <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+        
+        <h3><i class="fas fa-info-circle"></i> Posting Guidelines</h3>
+        <div class="guidelines">
+          <ul>
+            <li>Be respectful and inclusive in your posts</li>
+            <li>Keep content relevant to the college community</li>
+            <li>No spam or promotional content</li>
+            <li>Respect others' privacy and confidentiality</li>
+            <li>Posts will be visible to all college members</li>
+          </ul>
+        </div>
+        
+        <h3><i class="fas fa-lightbulb"></i> How This Works</h3>
+        <div class="guidelines">
+          <p>You must login before posting. Your name and avatar will be attached to your posts, ensuring accountability and personalization.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2023 CampusConnect - Intra-College Communication System</p>
+  </footer>
+
+  <!-- Firebase App and Firestore SDKs -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebaseConfig.js"; // Adjust path if needed
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Store posts in memory (in a real app, these would come from a database)
+  let posts = [];
+  let currentUser = null;
+  
+  // DOM Elements
+  const loginOverlay = document.getElementById('loginOverlay');
+  const loginNameInput = document.getElementById('loginName');
+  const loginEmailInput = document.getElementById('loginEmail');
+  const loginBtn = document.getElementById('loginBtn');
+  const postContent = document.getElementById('postContent');
+  const postForm = document.getElementById('postForm');
+  const submitBtn = postForm.querySelector('button');
+  const userInfo = document.getElementById('userInfo');
+  const userAvatar = document.getElementById('userAvatar');
+  const userName = document.getElementById('userName');
+  const userEmail = document.getElementById('userEmail');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const loginNavItem = document.getElementById('loginNavItem');
+  
+  // Check if user is already logged in (from localStorage)
+  function checkLoggedIn() {
+    const userData = localStorage.getItem('currentUser');
+    if (userData) {
+      currentUser = JSON.parse(userData);
+      updateUIAfterLogin();
+    }
+  }
+  
+  // Login functionality
+  loginBtn.addEventListener('click', function() {
+    const name = loginNameInput.value.trim();
+    const email = loginEmailInput.value.trim();
+    
+    if (!name || !email) {
+      alert('Please enter both your name and email');
+      return;
+    }
+    
+    if (!isValidEmail(email)) {
+      alert('Please enter a valid email address');
+      return;
+    }
+    
+    // Set current user
+    currentUser = {
+      name: name,
+      email: email,
+      avatar: name.charAt(0).toUpperCase()
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    
+    // Update UI
+    updateUIAfterLogin();
+  });
+  
+  // Logout functionality
+  logoutBtn.addEventListener('click', function() {
+    localStorage.removeItem('currentUser');
+    currentUser = null;
+    
+    // Update UI
+    loginOverlay.style.display = 'flex';
+    userInfo.style.display = 'none';
+    postContent.disabled = true;
+    submitBtn.disabled = true;
+    loginNavItem.textContent = 'Login';
+    
+    // Clear form
+    loginNameInput.value = '';
+    loginEmailInput.value = '';
+  });
+  
+  // Update UI after login
+  function updateUIAfterLogin() {
+    loginOverlay.style.display = 'none';
+    userInfo.style.display = 'flex';
+    userAvatar.textContent = currentUser.avatar;
+    userName.textContent = currentUser.name;
+    userEmail.textContent = currentUser.email;
+    postContent.disabled = false;
+    submitBtn.disabled = false;
+    loginNavItem.textContent = 'Logout';
+  }
+  
+  // Email validation
+  function isValidEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+  
+  // Function to render posts
+  function renderPosts() {
+    const postsContainer = document.getElementById('postsContainer');
+    
+    if (posts.length === 0) {
+      postsContainer.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-comment-slash"></i>
+          <p>No posts yet</p>
+          <p>Be the first to share something with the community!</p>
+        </div>
+      `;
+      return;
+    }
+    
+    postsContainer.innerHTML = '';
+    
+    // Show latest posts first
+    const sortedPosts = [...posts].reverse();
+    
+    sortedPosts.forEach(post => {
+      const postElement = document.createElement('div');
+      postElement.className = 'post-item';
+      postElement.innerHTML = `
+        <div class="post-avatar">${post.avatar}</div>
+        <div class="post-content">
+          <div class="post-author">${post.author}</div>
+          <div class="post-text">${post.content}</div>
+          <div class="post-time">${post.time}</div>
+        </div>
+      `;
+      
+      postsContainer.appendChild(postElement);
+    });
+  }
+  
+  // Firestore collection reference
+const postsRef = collection(db, "general_posts");
+
+// Listen for posts in realtime (latest first)
+onSnapshot(query(postsRef, orderBy("timestamp", "desc")), (snapshot) => {
+  posts = [];
+  snapshot.forEach(doc => {
+    const data = doc.data();
+    posts.push({
+      content: data.content,
+      author: data.author,
+      avatar: data.avatar,
+      time: data.timestamp ? formatTime(data.timestamp) : ""
+    });
+  });
+  renderPosts();
+});
+
+// Handle form submission (save to Firestore)
+postForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  if (!currentUser) {
+    alert('You must be logged in to post');
+    return;
+  }
+
+  const postContentText = postContent.value.trim();
+  const statusElement = document.getElementById("status");
+
+  if (!postContentText) {
+    statusElement.textContent = "Please write something before posting.";
+    statusElement.className = "status-msg error";
+    return;
+  }
+
+  // Save to Firestore
+  try {
+    await addDoc(postsRef, {
+      content: postContentText,
+      author: currentUser.name,
+      avatar: currentUser.avatar,
+      timestamp: serverTimestamp()
+    });
+
+    statusElement.textContent = "Your post has been submitted successfully!";
+    statusElement.className = "status-msg success";
+    postForm.reset();
+
+    setTimeout(() => {
+      statusElement.textContent = "";
+      statusElement.className = "status-msg";
+    }, 3000);
+  } catch (err) {
+    statusElement.textContent = "Error saving post. Try again.";
+    statusElement.className = "status-msg error";
+  }
+});
+
+// Format Firestore timestamp
+function formatTime(timestamp) {
+  try {
+    const date = timestamp.toDate();
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return "";
+  }
+}
+
+// Initial check for logged in user
+checkLoggedIn();
+  
+  // Initial render
+  renderPosts();
+</script>
+</body>
+</html>
